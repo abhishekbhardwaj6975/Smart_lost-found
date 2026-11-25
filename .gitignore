@@ -1,11 +1,40 @@
+# Dependencies
 node_modules/
-client/dist/
+
+# Environment & secret files
+.env
+.env.local
+.env.*.local
 server/.env
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Build outputs
+dist/
+build/
+client/dist/
+
+# Local SQLite database files
 server/data/*.db
 server/data/*.db-shm
 server/data/*.db-wal
+
+# Temporary & OS files
 .DS_Store
 Thumbs.db
 *.log
+*.tmp
+*.temp
+
+# IDE-specific unnecessary files
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# Scratch / legacy folder
 mini project/
 
