@@ -2,7 +2,7 @@
 title Push CampusLoop to GitHub
 echo ===================================================
 echo   Pushing CampusLoop to GitHub
-echo   Repo: https://github.com/abhishekbhardwaj6975/Smart-lost-found
+echo   Repo: https://github.com/abhishekbhardwaj6975/CampusLoop-Lost-Found
 echo ===================================================
 echo.
 echo If prompted for credentials:
