@@ -2,7 +2,8 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 
-const uploadsDir = path.resolve(__dirname, '../../uploads');
+const uploadsDir = process.env.UPLOADS_DIR ||
+  path.resolve(__dirname, '../../uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }

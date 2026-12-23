@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "CampusLoop – Smart Lost & Found Management System",
   "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "install:server": "npm --prefix server install",
     "install:client": "npm --prefix client install",
@@ -10,6 +13,7 @@
     "seed": "npm --prefix server run seed",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
+    "build": "npm run install:all && npm run build:client",
     "build:client": "npm --prefix client run build",
     "start": "npm --prefix server start"
   }

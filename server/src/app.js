@@ -9,6 +9,7 @@ const itemRoutes = require('./routes/itemRoutes');
 const claimRoutes = require('./routes/claimRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
+const { uploadsDir } = require('./middleware/upload');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -38,8 +39,7 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Static uploads folder
-app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
-
+app.use('/uploads', express.static(uploadsDir));
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({

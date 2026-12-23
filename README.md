@@ -151,6 +151,78 @@ Open **http://localhost:5173** in your browser!
 
 ---
 
+## Production Deployment
+
+### Netlify frontend + Render backend
+
+For this SQLite and file-upload project, the recommended split is:
+
+- **Netlify:** React/Vite frontend
+- **Render:** Express API, SQLite database, and uploaded images
+
+The frontend configuration is provided in `netlify.toml`.
+
+1. Push the project to GitHub.
+2. Deploy the repository to Render using `render.yaml`.
+3. Create a Netlify site from the same GitHub repository.
+4. Netlify should detect `netlify.toml`. If not, use:
+   - Build command: `npm run build:client`
+   - Publish directory: `client/dist`
+   - Node.js version: `22`
+5. In Netlify, open **Site configuration > Environment variables** and add:
+
+```env
+VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com/api
+VITE_UPLOADS_URL=https://YOUR-RENDER-SERVICE.onrender.com
+```
+
+6. Redeploy the Netlify site.
+7. In Render, set `CLIENT_URL` to the full Netlify site URL, for example:
+
+```env
+CLIENT_URL=https://campusloop.netlify.app
+```
+
+If Render and Netlify use custom domains, use the exact public frontend URL in `CLIENT_URL`. Set one origin per deployed frontend if needed by separating multiple URLs with commas.
+
+The project includes a Docker build and a Render blueprint. The app is deployed as one web service: Express serves both `/api` and the built React application.
+
+### Render
+
+1. Push the project to GitHub.
+2. Create a new Render Blueprint from `render.yaml`.
+3. Set `CLIENT_URL` to the public site URL.
+4. Use a paid Starter web service with the included 1 GB persistent disk. Render stores SQLite and uploaded images in `/var/data`.
+5. Deploy.
+
+Required production environment variables:
+
+```env
+NODE_ENV=production
+JWT_SECRET=<long-random-secret>
+JWT_EXPIRES_IN=7d
+DB_PATH=/var/data/campusloop.db
+UPLOADS_DIR=/var/data/uploads
+PORT=5000
+```
+
+The Docker deployment can also be run on another container host:
+
+```bash
+docker build -t campusloop .
+docker run -p 5000:5000 \
+  -e NODE_ENV=production \
+  -e JWT_SECRET=<long-random-secret> \
+  -e DB_PATH=/var/data/campusloop.db \
+  -e UPLOADS_DIR=/var/data/uploads \
+  -v campusloop-data:/var/data \
+  campusloop
+```
+
+For production, do not use `VITE_API_URL=http://localhost:5000/api`. Relative `/api` and `/uploads` paths are configured in `client/.env.example` and work when frontend and backend share the same deployment.
+
+---
+
 ## Demo Credentials
 
 | Role | Email | Password |
